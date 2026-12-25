@@ -1,0 +1,36 @@
+(()=>{"use strict";
+const items=window.HUELE_COLOMBIA_CATALOG||[];let category="Todas";
+const selected=new Set();const $=s=>document.querySelector(s);
+function norm(s){return String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();}
+function el(tag,attrs={},txt){const n=document.createElement(tag);for(const [k,v] of Object.entries(attrs)){if(k==="className")n.className=v;else n.setAttribute(k,v)}if(txt!==undefined)n.textContent=txt;return n;}
+function draw(){
+ const q=norm($("#search").value.trim());const subset=items.filter(p=>(category==="Todas"||p.category===category)&&norm(p.brand+" "+p.name+" "+p.notes).includes(q));
+ const root=$("#products");root.replaceChildren();$("#count").textContent=subset.length+" FRAGANCIAS";
+ if(!subset.length){root.append(el("p",{},"No encontramos fragancias. Prueba otra búsqueda."));return;}
+ for(const p of subset){
+ const card=el("article",{className:"product"}),visual=el("div",{className:"product-visual"});
+ const preview=el("span",{className:"preview"},"REFERENCIA VISUAL");visual.append(preview);
+ const fallback=el("div",{className:"product-fallback"});fallback.append(el("small",{},p.brand.toUpperCase()),el("strong",{},p.name));
+ visual.append(fallback);
+ if(p.photo){const img=el("img",{src:p.photo,loading:"lazy",alt:p.brand+" "+p.name+", fotografía de referencia",referrerpolicy:"no-referrer"});img.addEventListener("load",()=>fallback.hidden=true);img.addEventListener("error",()=>img.remove());visual.append(img);}
+ const info=el("div",{className:"product-info"});info.append(el("p",{className:"product-brand"},p.brand.toUpperCase()),el("h3",{},p.name));
+ const btn=el("button",{type:"button",className:selected.has(p.id)?"active":""},selected.has(p.id)?"♥ Me interesa ✓":"♡ Me interesa");
+ btn.addEventListener("click",()=>{selected.has(p.id)?selected.delete(p.id):selected.add(p.id);$("#selectedCount").textContent=selected.size;btn.textContent=selected.has(p.id)?"♥ Me interesa ✓":"♡ Me interesa";btn.classList.toggle("active",selected.has(p.id));});
+ info.append(btn);card.append(visual,info);root.append(card);
+ }
+}
+document.querySelectorAll("[data-cat]").forEach(b=>b.addEventListener("click",()=>{category=b.dataset.cat;document.querySelectorAll("[data-cat]").forEach(x=>x.classList.toggle("selected",x===b));draw();}));
+$("#search").addEventListener("input",draw);
+const LEAD_ENDPOINT=""; // Configure secure HTTPS endpoint only after privacy policy review.
+$("#interestForm").addEventListener("submit",async e=>{
+ e.preventDefault();const form=e.currentTarget,status=$("#formStatus");status.textContent="";
+ const email=$("#email");if(!email.checkValidity()){email.reportValidity();return}
+ if(!$("#consent").checked){status.textContent="Debes autorizar el tratamiento de tus datos para registrarte.";return}
+ if(!LEAD_ENDPOINT){status.textContent="El registro de correos todavía no está habilitado. Esta es una vista previa del sitio; no se ha enviado ni guardado tu información.";return}
+ const payload={email:email.value.trim(),ciudad:$("#city").value,intereses:[...form.querySelectorAll('input[name="intereses"]:checked')].map(e=>e.value),fragancias:items.filter(p=>selected.has(p.id)).map(p=>p.brand+" "+p.name),autorizacion:true,fecha:new Date().toISOString(),origen:"huele-rico-colombia"};
+ const btn=$("#submitBtn");btn.disabled=true;
+ try{const response=await fetch(LEAD_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});if(!response.ok)throw Error("No confirmado");status.textContent="¡Gracias! Tu interés se ha registrado.";form.reset();selected.clear();$("#selectedCount").textContent="0";draw();}
+ catch{status.textContent="No se pudo guardar tu interés. Inténtalo de nuevo."}finally{btn.disabled=false}
+});
+$("#year").textContent=new Date().getFullYear();draw();
+})();
