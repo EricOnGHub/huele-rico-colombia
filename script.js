@@ -9,8 +9,9 @@ function draw(){
  if(!subset.length){root.append(el("p",{},"No encontramos fragancias. Prueba otra búsqueda."));return;}
  for(const p of subset){
  const card=el("article",{className:"product"}),visual=el("div",{className:"product-visual"});
- const preview=el("span",{className:"preview"},"REFERENCIA VISUAL");visual.append(preview);
- const fallback=el("div",{className:"product-fallback"});fallback.append(el("small",{},p.brand.toUpperCase()),el("strong",{},p.name));
+ // Keep imagery clean: brand and fragrance name are already visible beneath the photo.
+ // If a third-party photo fails, retain a neutral background instead of repeating text over the bottle.
+ const fallback=el("div",{className:"product-fallback", "aria-hidden":"true"});
  visual.append(fallback);
  if(p.photo){const img=el("img",{src:p.photo,loading:"lazy",alt:p.brand+" "+p.name+", fotografía de referencia",referrerpolicy:"no-referrer"});img.addEventListener("load",()=>fallback.hidden=true);img.addEventListener("error",()=>img.remove());visual.append(img);}
  const info=el("div",{className:"product-info"});info.append(el("p",{className:"product-brand"},p.brand.toUpperCase()),el("h3",{},p.name));
