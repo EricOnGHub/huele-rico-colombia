@@ -28,7 +28,7 @@ $("#interestForm").addEventListener("submit",async e=>{
  const email=$("#email");if(!email.checkValidity()){email.reportValidity();return}
  if(!$("#consent").checked){status.textContent="Debes autorizar el tratamiento de tus datos para registrarte.";return}
  if(!LEAD_ENDPOINT){status.textContent="El registro de correos todavía no está habilitado. Esta es una vista previa del sitio; no se ha enviado ni guardado tu información.";return}
- const payload={email:email.value.trim(),ciudad:$("#city").value,intereses:[...form.querySelectorAll('input[name="intereses"]:checked')].map(e=>e.value),fragancias:items.filter(p=>selected.has(p.id)).map(p=>p.brand+" "+p.name),autorizacion:true,fecha:new Date().toISOString(),origen:"huele-rico-colombia"};
+ const payload={email:email.value.trim(),ciudad:$("#city").value,intereses:[...form.querySelectorAll('input[name="intereses"]:checked')].map(e=>e.value),fragancias:items.filter(p=>selected.has(p.id)).map(p=>p.brand+" "+p.name),autorizacion:true,fecha:new Date().toISOString(),origen:"huele-rico-colombia",servicio_interes:"compra_online_entrega_a_domicilio"};
  const btn=$("#submitBtn");btn.disabled=true;
  try{const response=await fetch(LEAD_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});if(!response.ok)throw Error("No confirmado");status.textContent="¡Gracias! Tu interés se ha registrado.";form.reset();selected.clear();$("#selectedCount").textContent="0";draw();}
  catch{status.textContent="No se pudo guardar tu interés. Inténtalo de nuevo."}finally{btn.disabled=false}
