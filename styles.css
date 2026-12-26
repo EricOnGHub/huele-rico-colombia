@@ -37,3 +37,12 @@
 .video-overlay-caption{position:absolute;z-index:2;bottom:0;left:0;right:0;margin:0;background:linear-gradient(transparent,rgba(32,17,30,.9));color:white;font-size:15px;line-height:1.5;text-align:center;padding:52px 16px 18px;pointer-events:none}
 @media(max-width:700px){.hero-campaign-video{height:auto;aspect-ratio:4/3;border-radius:10px;margin:4px 0 26px}.campaign-video{object-position:center}.video-overlay-caption{font-size:12px;padding:30px 9px 9px}.video-sound-control{top:9px;right:9px;padding:9px 10px;font-size:11px}}
 @media(prefers-reduced-motion:reduce){.hero-campaign-video{scroll-behavior:auto}}
+
+/* Immediate first-screen emphasis on the proposed servicio a domicilio */
+.hero h1 .hero-primary-line{font-family:var(--sans);font-size:.57em;line-height:1.28;font-weight:800;letter-spacing:.01em;display:inline-block;color:var(--deep)}
+.hero h1{line-height:1.07;letter-spacing:-1.8px}
+.hero h1 em{font-size:1.03em;color:#7e425e;font-weight:700}
+.hero .lead{font-size:20px;font-weight:500;max-width:590px}
+.hero .detail{font-size:14px;max-width:590px}
+.hero .gold{box-shadow:0 9px 23px #4b244030}
+@media(max-width:700px){.hero-copy{padding:30px 0 4px}.hero h1{font-size:clamp(41px,10.5vw,58px);margin:15px 0 16px;line-height:1.08}.hero h1 .hero-primary-line{font-size:.56em;letter-spacing:0}.hero .lead{font-size:17px;line-height:1.45;margin:0 0 11px}.hero .detail{font-size:13px;line-height:1.48;margin:0 0 15px}.hero-actions{margin:15px 0 12px;gap:13px}.hero-actions .btn{width:100%;padding:14px 13px;font-size:13px}.hero-signals{font-size:10px;gap:8px 13px}.hero-campaign-video{margin-top:8px}.pill{font-size:9px}}
