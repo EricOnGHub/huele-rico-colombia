@@ -5,9 +5,9 @@
 <title>Huele Rico! Colombia | Perfumes originales a domicilio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./styles.css?v=9"><script defer src="./catalog.js?v=5"></script><script defer src="./script.js?v=6"></script><style>.trap-field{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;overflow:hidden!important}</style></head>
+<link rel="stylesheet" href="./styles.css?v=10"><script defer src="./catalog.js?v=5"></script><script defer src="./script.js?v=6"></script><style>.trap-field{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;overflow:hidden!important}</style></head>
 <body><div class="topline">🇨🇴 SERVICIO DE PERFUMES ORIGINALES A DOMICILIO · PRÓXIMAMENTE EN COLOMBIA</div>
-<header class="site-header wrap"><a class="brand" href="#inicio">Huele <em>Rico!</em><small>COLOMBIA</small></a><nav aria-label="Menú"><a href="#destacados">Destacados</a><a href="#coleccion">Fragancias</a><a href="#domicilio">A domicilio</a><a href="#autenticidad">Autenticidad</a><a class="nav-cta" href="#interes">Me interesa ↗</a></nav></header>
+<header class="site-header wrap"><a class="brand" href="#inicio">Huele <em>Rico!</em><small>COLOMBIA</small></a><button type="button" class="mobile-nav-toggle" id="mobileNavToggle" aria-controls="primaryNav" aria-expanded="false" aria-label="Abrir menú">☰ <span>Menú</span></button><nav id="primaryNav" aria-label="Menú"><a href="#destacados">Destacados</a><a href="#coleccion">Fragancias</a><a href="#domicilio">A domicilio</a><a href="#autenticidad">Autenticidad</a><a class="nav-cta" href="#interes">Me interesa ↗</a></nav></header>
 <main><section class="hero" id="inicio"><div class="wrap hero-grid"><div class="hero-copy"><span class="pill">🇨🇴 PRÓXIMAMENTE EN COLOMBIA</span><h1><span class="hero-primary-line">PERFUMES ORIGINALES</span><br><em>A DOMICILIO.</em></h1>
 <p class="lead"><strong>Compra en línea y recibe tus perfumes favoritos en la puerta de tu casa.</strong> Esa es la experiencia que Huele Rico! quiere traer a Colombia.</p>
 <p class="detail">Perfumes de diseñador y fragancias árabes, siempre con la autenticidad como prioridad. <strong>Estamos preparando el servicio y queremos conocer tu interés. Aún no recibimos pedidos ni realizamos entregas.</strong></p>
@@ -67,5 +67,16 @@ Tu navegador no admite la reproducción de videos.
    button.setAttribute('aria-pressed',String(!video.muted));
    if(video.paused)video.play().catch(()=>{});
  });
+})();
+</script><script>
+(function(){
+ const toggle=document.getElementById('mobileNavToggle'),nav=document.getElementById('primaryNav');
+ if(!toggle||!nav)return;
+ const setOpen=(yes)=>{toggle.setAttribute('aria-expanded',String(yes));toggle.setAttribute('aria-label',yes?'Cerrar menú':'Abrir menú');toggle.querySelector('span').textContent=yes?'Cerrar':'Menú';nav.classList.toggle('nav-open',yes);};
+ toggle.addEventListener('click',()=>setOpen(toggle.getAttribute('aria-expanded')!=='true'));
+ nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>setOpen(false)));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')setOpen(false);});
+ const mq=window.matchMedia('(min-width: 851px)');
+ mq.addEventListener('change',()=>{if(mq.matches)setOpen(false)});
 })();
 </script></body></html>
