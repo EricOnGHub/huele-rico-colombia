@@ -1,4 +1,4 @@
-/* Vista previa editorial. Sin inventario, precios ni promesas de disponibilidad. */
+/* Catálogo editorial. Los precios de los seis destacados se muestran solo en index.html como valores orientativos; no hay ventas disponibles. */
 window.HUELE_COLOMBIA_CATALOG=[
  {
   "id": "d1",
@@ -399,5 +399,21 @@ window.HUELE_COLOMBIA_CATALOG=[
   "category": "Árabes",
   "photo": "https://armaf.com/cdn/shop/files/CDN1.png?v=1774468835&width=1080",
   "notes": "Peach · Rose · Patchouli"
+ },
+ {
+  "id": "featured-afnan-ce",
+  "brand": "Afnan",
+  "name": "Supremacy Collector's Edition",
+  "category": "Árabes",
+  "photo": "https://cdn.awsli.com.br/2500x2500/2380/2380139/produto/400669747/9-zidcnkd9q9.jpg",
+  "notes": "Fragancia de referencia · perfumería árabe"
+ },
+ {
+  "id": "featured-afnan-night",
+  "brand": "Afnan",
+  "name": "9PM Night Out",
+  "category": "Árabes",
+  "photo": "https://catalogo.onuh.com.br/cdn/shop/files/521de4b343cf19673fd4b46d8db0da6a.jpg?v=1771441625&width=1320",
+  "notes": "Extrait de Parfum · perfumería árabe"
  }
 ];
