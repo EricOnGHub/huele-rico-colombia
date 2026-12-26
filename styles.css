@@ -121,3 +121,32 @@ html{scroll-padding-top:20px}body{min-width:0;overflow-x:clip}
  .hero h1{font-size:34px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Signup-first, Cali-specific prelaunch campaign optimization */
+.hero h1 em{font-size:clamp(.70em,4.9vw,.94em)}
+.lead-section{scroll-margin-top:24px;padding:52px 0 58px;background:linear-gradient(112deg,#f1e4e1,#f8f2ed)}
+.lead-grid{align-items:start;gap:48px}
+.lead-grid h2{font-size:clamp(34px,4vw,53px);line-height:1.12}
+.form-heading{display:grid;gap:3px;margin-bottom:8px}
+.form-heading strong{font-size:21px;color:var(--plum)}
+.form-heading span,.field-help{font-size:12px;line-height:1.45;color:#665964}
+.field-help{display:block;margin-top:-4px;margin-bottom:8px}
+.form-status.is-success{background:#eaf5eb;border:1px solid #b4d4b7;color:#295b34;padding:12px;border-radius:6px;font-weight:700}
+.mobile-signup-bar{display:none}
+.hero .gold:focus-visible,.mobile-signup-bar:focus-visible,.interest-form input:focus-visible,.interest-form select:focus-visible{outline:3px solid #946c82;outline-offset:2px}
+@media(max-width:850px){.lead-section{padding:38px 0 43px}.lead-grid{gap:16px}.lead-grid>div>p{font-size:15px}.selection-summary{margin-top:12px}}
+@media(max-width:600px){
+ body{padding-bottom:66px}
+ .mobile-signup-bar{position:fixed;display:flex;z-index:40;left:0;right:0;bottom:0;bottom:env(safe-area-inset-bottom,0);min-height:58px;padding:9px 15px;justify-content:space-between;align-items:center;gap:9px;background:#40243c;color:#fff;box-shadow:0 -5px 22px #21102130;font-size:12px;font-weight:700;text-decoration:none}
+ .mobile-signup-bar span{display:inline-flex;align-items:center;justify-content:center;border-radius:6px;background:#f1d6b2;color:#3d2136;font-weight:800;font-size:12px;padding:10px;white-space:nowrap}
+ .hero h1{font-size:clamp(32px,8.4vw,48px);line-height:1.10}
+ .hero h1 em{font-size:.79em}
+ .lead-section{padding:31px 0 36px}
+ .lead-grid h2{font-size:33px}
+ .lead-grid>div>p{font-size:14px}
+ .selection-summary strong{font-size:38px}
+ .selection-summary{gap:10px}
+ .interest-form{padding:20px 15px}
+ .form-heading strong{font-size:19px}
+ .interest-form .dark{font-size:12px;line-height:1.35}
+}
