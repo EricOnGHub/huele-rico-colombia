@@ -22,6 +22,15 @@ function draw(){
 }
 document.querySelectorAll("[data-cat]").forEach(b=>b.addEventListener("click",()=>{category=b.dataset.cat;document.querySelectorAll("[data-cat]").forEach(x=>x.classList.toggle("selected",x===b));draw();}));
 $("#search").addEventListener("input",draw);
+document.querySelectorAll("[data-featured-id]").forEach(b=>b.addEventListener("click",()=>{
+ const id=b.dataset.featuredId;if(selected.has(id))selected.delete(id);else selected.add(id);
+ $("#selectedCount").textContent=selected.size;
+ document.querySelectorAll("[data-featured-id]").forEach(btn=>{
+ const active=selected.has(btn.dataset.featuredId);btn.classList.toggle("active",active);btn.textContent=active?"♥ Seleccionado para entrega a domicilio":"♡ Me interesa recibirlo a domicilio";
+ });
+ draw();location.hash="interes";
+}));
+
 const LEAD_ENDPOINT=""; // Configure secure HTTPS endpoint only after privacy policy review.
 $("#interestForm").addEventListener("submit",async e=>{
  e.preventDefault();const form=e.currentTarget,status=$("#formStatus");status.textContent="";
