@@ -31,16 +31,16 @@ document.querySelectorAll("[data-featured-id]").forEach(b=>b.addEventListener("c
  draw();location.hash="interes";
 }));
 
-const LEAD_ENDPOINT=""; // Configure secure HTTPS endpoint only after privacy policy review.
+const LEAD_ENDPOINT="https://huele-rico-colombia-leads.esarabia07.workers.dev/"; // Public HTTPS Worker. Secret Resend key stays in Cloudflare.
 $("#interestForm").addEventListener("submit",async e=>{
  e.preventDefault();const form=e.currentTarget,status=$("#formStatus");status.textContent="";
  const email=$("#email");if(!email.checkValidity()){email.reportValidity();return}
  if(!$("#consent").checked){status.textContent="Debes autorizar el tratamiento de tus datos para registrarte.";return}
- if(!LEAD_ENDPOINT){status.textContent="El registro de correos todavía no está habilitado. Esta es una vista previa del sitio; no se ha enviado ni guardado tu información.";return}
+ if(form.querySelector('[name="website"]')?.value)return; // Honeypot; production Turnstile validation still recommended.
  const payload={email:email.value.trim(),ciudad:$("#city").value,intereses:[...form.querySelectorAll('input[name="intereses"]:checked')].map(e=>e.value),fragancias:items.filter(p=>selected.has(p.id)).map(p=>p.brand+" "+p.name),autorizacion:true,fecha:new Date().toISOString(),origen:"huele-rico-colombia",servicio_interes:"compra_online_entrega_a_domicilio"};
  const btn=$("#submitBtn");btn.disabled=true;
- try{const response=await fetch(LEAD_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});if(!response.ok)throw Error("No confirmado");status.textContent="¡Gracias! Tu interés se ha registrado.";form.reset();selected.clear();$("#selectedCount").textContent="0";draw();}
- catch{status.textContent="No se pudo guardar tu interés. Inténtalo de nuevo."}finally{btn.disabled=false}
+ try{const response=await fetch(LEAD_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});const result=await response.json().catch(()=>({}));if(!response.ok||result.success!==true)throw Error(result.error||"No confirmado");status.textContent="¡Gracias! Hemos recibido tu solicitud y enviado la notificación.";form.reset();selected.clear();$("#selectedCount").textContent="0";document.querySelectorAll("[data-featured-id]").forEach(btn=>{btn.classList.remove("active");btn.textContent="♡ Me interesa recibirlo a domicilio";});draw();}
+ catch{status.textContent="No pudimos confirmar el envío de tu interés. Inténtalo de nuevo más tarde."}finally{btn.disabled=false}
 });
 $("#year").textContent=new Date().getFullYear();draw();
 })();
