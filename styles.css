@@ -157,3 +157,16 @@ html{scroll-padding-top:20px}body{min-width:0;overflow-x:clip}
 .final-cta h2{font:500 clamp(30px,4vw,48px)/1.15 var(--serif);color:var(--deep);margin:0 0 14px}
 .final-cta p{max-width:550px;margin:0 auto 24px;line-height:1.6}
 @media(max-width:600px){.final-cta{padding:38px 0 60px}.final-cta .btn{width:100%}.hero h1{overflow-wrap:anywhere;font-size:clamp(30px,7.8vw,45px)}.hero h1 .hero-primary-line{font-size:.7em}}
+
+/* Above-the-fold Cali email signup */
+.hero-signup{scroll-margin-top:90px;max-width:520px;margin:22px 0 8px}
+.hero-signup-heading{font-size:18px;font-weight:800;color:var(--plum);margin:0 0 8px}
+.hero-signup .interest-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;background:#fff;border:1px solid #e4d5dc;box-shadow:0 6px 24px #3516290e;border-radius:12px;padding:15px}
+.hero-signup .interest-form .form-heading,.hero-signup .interest-form>label[for="email"]{display:none}
+.hero-signup .interest-form #email{grid-column:1;grid-row:1;margin:0;width:100%;min-height:50px}
+.hero-signup .interest-form #submitBtn{grid-column:2;grid-row:1;min-height:50px;margin:0;padding:12px 16px;white-space:nowrap}
+.hero-signup .interest-form .consent{grid-column:1/-1;grid-row:2;font-size:12px;line-height:1.4;margin:0}
+.hero-signup .interest-form .form-status{grid-column:1/-1;grid-row:3;margin:0}
+.hero-signup .interest-form input[type=hidden],.hero-signup .interest-form .trap-field{display:none}
+.hero .hero-actions{margin-top:8px}
+@media(max-width:600px){.hero-signup{margin:18px 0 8px}.hero-signup .interest-form{grid-template-columns:1fr;padding:12px;gap:9px}.hero-signup .interest-form #email{grid-column:1;grid-row:1}.hero-signup .interest-form #submitBtn{grid-column:1;grid-row:2}.hero-signup .interest-form .consent{grid-row:3}.hero-signup .interest-form .form-status{grid-row:4}}
