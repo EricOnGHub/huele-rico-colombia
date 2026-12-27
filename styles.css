@@ -150,3 +150,10 @@ html{scroll-padding-top:20px}body{min-width:0;overflow-x:clip}
  .form-heading strong{font-size:19px}
  .interest-form .dark{font-size:12px;line-height:1.35}
 }
+
+/* Focused six-fragrance Cali landing page */
+.featured-interest{display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;border-radius:5px;min-height:44px;cursor:pointer}
+.final-cta{padding:55px 0 80px;text-align:center}
+.final-cta h2{font:500 clamp(30px,4vw,48px)/1.15 var(--serif);color:var(--deep);margin:0 0 14px}
+.final-cta p{max-width:550px;margin:0 auto 24px;line-height:1.6}
+@media(max-width:600px){.final-cta{padding:38px 0 60px}.final-cta .btn{width:100%}.hero h1{overflow-wrap:anywhere;font-size:clamp(30px,7.8vw,45px)}.hero h1 .hero-primary-line{font-size:.7em}}
